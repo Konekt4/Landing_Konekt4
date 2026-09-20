@@ -2,9 +2,9 @@
     const scheduleEl = document.getElementById('twitch-schedule');
     const sourceTimeZone = 'America/Mexico_City';
     const streamDayMexico = 2; // Tuesday (0 = Sunday)
-    const startHourMexico = 21;
+    const startHourMexico = 20;
     const startMinuteMexico = 0;
-    const endHourMexico = 22;
+    const endHourMexico = 21;
     const endMinuteMexico = 30;
 
     if (!scheduleEl) {
@@ -151,7 +151,7 @@
         const startLabel = formatUserTime(range.start);
         const endLabel = formatUserTime(range.end);
         const userTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'tu huso horario';
-        const mxSchedule = 'martes 9:00 pm - 10:30 pm';
+        const mxSchedule = 'martes 8:00 pm - 9:30 pm';
 
         scheduleEl.classList.remove('loading');
         scheduleEl.setAttribute(
@@ -169,10 +169,10 @@
         scheduleEl.classList.remove('loading');
         scheduleEl.setAttribute(
             'data-tooltip',
-            'La hora se ajusto a tu huso horario. La hora de la transmision es martes 9:00 pm - 10:30 pm (MX).'
+            'La hora se ajusto a tu huso horario. La hora de la transmision es martes 8:00 pm - 9:30 pm (MX).'
         );
         scheduleEl.innerHTML =
             '<span class="twitch-schedule-meta">Streams<br>todos los martes</span>' +
-            '<span class="twitch-schedule-time">9:00 pm - 10:30 pm</span>';
+            '<span class="twitch-schedule-time">8:00 pm - 9:30 pm</span>';
     }
 })();
