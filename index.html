@@ -6,8 +6,24 @@
     <title>Soy Konekt4</title>
     <link rel="icon" type="image/x-icon" href="img/Rupy.ico">
     <link rel="stylesheet" href="css/style.css">
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('konekt-theme');
+                var theme = savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                document.documentElement.dataset.theme = theme;
+            } catch (error) {
+                document.documentElement.dataset.theme = 'light';
+            }
+        }());
+    </script>
 </head>
 <body>
+
+    <button class="theme-toggle" type="button" aria-label="Cambiar a modo noche" title="Cambiar a modo noche">
+        <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+        <span class="theme-toggle-label">Modo noche</span>
+    </button>
 
     <div class="panel-stack">
         <div class="card-container back-panel" aria-hidden="true">
@@ -80,6 +96,7 @@
     <script src="js/youtube-status.js" defer></script>
     <script src="js/twitch-schedule.js" defer></script>
     <script src="js/panel-focus.js" defer></script>
+    <script src="js/theme-toggle.js" defer></script>
 
 </body>
 </html>
